@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f1eb">
+<meta name="description" content="気分・睡眠・服薬・生活の記録アプリ">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<title>Mood Journal</title>
+</head>
+<body>
+<header class="top">
+  <div><p class="eyebrow">PERSONAL TRACKER</p><h1>Mood Journal</h1><p class="sub">日々の変化を、気軽に記録。</p></div>
+  <div class="datebox"><label for="day">表示する日</label><input id="day" type="date"></div>
+</header>
+<main>
+  <section class="panel quick">
+    <div class="section-head"><div><p class="eyebrow">QUICK ENTRY</p><h2>記録する</h2></div><span class="hint">何度でも追加できます</span></div>
+    <div class="tabs" role="tablist" aria-label="記録の種類">
+      <button class="tab active" data-kind="mood">気分</button>
+      <button class="tab" data-kind="sleep">睡眠</button>
+      <button class="tab" data-kind="appetite">食欲</button>
+      <button class="tab" data-kind="activity">活動意欲</button>
+      <button class="tab" data-kind="spending">支出</button>
+      <button class="tab" data-kind="medication">服薬</button>
+      <button class="tab" data-kind="diary">日記</button>
+    </div>
+    <form id="entryForm"></form>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><div><p class="eyebrow">DAILY LOG</p><h2 id="logTitle">この日の記録</h2></div><span id="entryCount" class="count">0件</span></div>
+    <div id="entries" class="entries"><p class="empty">まだ記録がありません。</p></div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><div><p class="eyebrow">OVERVIEW</p><h2>最近の傾向</h2></div></div>
+    <div id="summary" class="summary"></div>
+    <p class="fine">ここに表示する集計は記録の振り返り用です。診断や病状の判定を行うものではありません。</p>
+  </section>
+
+  <section class="panel tools">
+    <div><p class="eyebrow">YOUR DATA</p><h2>データの管理</h2><p class="fine">記録はこのブラウザ内に保存されます。端末変更やブラウザのデータ消去に備えて、定期的にバックアップしてください。</p></div>
+    <div class="tool-buttons">
+      <button id="backup" class="secondary">JSONバックアップ</button>
+      <label class="secondary file-label">JSONを復元<input id="restore" type="file" accept="application/json"></label>
+      <button id="csv" class="secondary">CSVを書き出す</button>
+    </div>
+  </section>
+</main>
+<footer>個人用セルフモニタリングツール · 医療機器・診断ツールではありません</footer>
+<script src="app.js"></script>
+</body>
+</html>

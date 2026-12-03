@@ -1,0 +1,10 @@
+{
+  "name": "Mood Journal",
+  "short_name": "Mood Journal",
+  "lang": "ja",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f1eb",
+  "theme_color": "#f4f1eb",
+  "icons": []
+}
